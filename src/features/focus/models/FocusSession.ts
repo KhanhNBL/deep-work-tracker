@@ -12,3 +12,9 @@ type Base = {
 export type FocusSession =
   | (Base & { status: 'running'; endedAt: null })
   | (Base & { status: 'completed' | 'abandoned'; endedAt: number });
+
+export type RunningSession = Extract<FocusSession, { status: 'running' }>;
+
+export function plannedEndMs(s: FocusSession): number {
+  return s.startedAt + s.plannedSec * 1000;
+}

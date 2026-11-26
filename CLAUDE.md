@@ -6,11 +6,11 @@ React Native (Expo SDK 58, managed) + TypeScript strict. Portfolio project, buil
 ## Status (update this section at the end of every step)
 
 - Step 1 Data & architecture: DONE. App runs in Expo Go, `migrations.ts` creates the DB on launch.
-- Step 2 Timer & lifecycle: DESIGN AGREED, NOT CODED. Design and file plan: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
+- Step 2 Timer & lifecycle: CODED, `tsc` and `expo lint` clean. Hand tests not run yet. Design: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
 - Step 3 Local storage (repo tests, polish): not started.
 - Step 4 Analytics dashboard: not started.
 
-Next action: implement Step 2 exactly as planned in `docs/state-and-lifecycle.md`.
+Next action: run the 4 hand-test scenarios in `docs/state-and-lifecycle.md` on a phone, then commit Step 2.
 
 ## How we work
 
@@ -51,6 +51,8 @@ Expo-specific rules from the template (read before touching any Expo API): @AGEN
 - Expo SDK 58 template puts routes in `src/app/`, and `@/` maps to `./src/` (import `@/shared/...`, not `@/src/shared/...`).
 - Expo Go needs the same Expo account signed in on the phone and in the CLI (`npx expo login`).
 - Do not run `npm audit fix --force`: it can break SDK-matched versions.
+- Lint rule `react-hooks/set-state-in-effect` flags an async function that calls `setState` when it is called straight from an effect body, even after an `await`. Call `setState` inside a `.then` or a listener/interval callback instead.
+- Lint rule `import/namespace` wrongly reports `Notifications.AndroidImportance` as missing. Use a named import: `import { AndroidImportance } from 'expo-notifications'`.
 
 ## Commands
 

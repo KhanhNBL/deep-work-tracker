@@ -1,7 +1,7 @@
 # State and lifecycle (Step 2)
 
 How the timer stays correct when the app is backgrounded, frozen or killed.
-Status: design agreed with the user, not implemented yet.
+Status: implemented. Hand tests below not run yet.
 
 ## Core ideas
 
@@ -52,7 +52,7 @@ Presets 25 / 50 / 90 min. Plus a 1-min preset shown only when `__DEV__` is true 
 |---|---|
 | `src/features/focus/services/focusSessionRepo.ts` | All SQL for sessions: `getRunning`, `insertRunning`, `markCompleted`, `markAbandoned`. Takes `db` as first param. Maps snake_case rows to the `FocusSession` model. |
 | `src/features/focus/services/focusNotifications.ts` | `ensurePermission`, `scheduleEnd(sessionId, atMs)`, `cancelEnd(sessionId)`. |
-| `src/features/focus/viewModels/focusStore.ts` | Zustand: `activeSession: FocusSession \| null` and its setter. Nothing else. |
+| `src/features/focus/viewModels/focusStore.ts` | Zustand: `activeSession: RunningSession \| null` and its setter. Nothing else. |
 | `src/features/focus/viewModels/useFocusViewModel.ts` | `start`, `stop`, `syncFromDb`, AppState listener, 1 s re-render tick, derived `remainingMs`. |
 | `src/features/focus/views/FocusView.tsx` | Duration picker when idle, countdown + Stop when running. No logic. |
 | `src/app/index.tsx` | Renders `FocusView`. Nothing else. |
