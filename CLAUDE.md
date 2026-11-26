@@ -6,11 +6,11 @@ React Native (Expo SDK 58, managed) + TypeScript strict. Portfolio project, buil
 ## Status (update this section at the end of every step)
 
 - Step 1 Data & architecture: DONE. App runs in Expo Go, `migrations.ts` creates the DB on launch.
-- Step 2 Timer & lifecycle: CODED, `tsc` and `expo lint` clean. Hand tests not run yet. Design: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
+- Step 2 Timer & lifecycle: DONE. All 4 hand-test scenarios pass on a phone (Expo Go). Design: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
 - Step 3 Local storage (repo tests, polish): not started.
 - Step 4 Analytics dashboard: not started.
 
-Next action: run the 4 hand-test scenarios in `docs/state-and-lifecycle.md` on a phone, then commit Step 2.
+Next action: plan Step 3 (repo tests, polish). Explain the plan first and wait for confirmation.
 
 ## How we work
 

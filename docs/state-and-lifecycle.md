@@ -1,7 +1,7 @@
 # State and lifecycle (Step 2)
 
 How the timer stays correct when the app is backgrounded, frozen or killed.
-Status: implemented. Hand tests below not run yet.
+Status: implemented. All hand tests below pass on a phone (Expo Go).
 
 ## Core ideas
 
