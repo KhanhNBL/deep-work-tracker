@@ -1,0 +1,62 @@
+# Deep Work Tracker
+
+Offline-first app that tracks deep work sessions and shows when you focus best.
+React Native (Expo SDK 58, managed) + TypeScript strict. Portfolio project, built one layer at a time.
+
+## Status (update this section at the end of every step)
+
+- Step 1 Data & architecture: DONE. App runs in Expo Go, `migrations.ts` creates the DB on launch.
+- Step 2 Timer & lifecycle: DESIGN AGREED, NOT CODED. Design and file plan: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
+- Step 3 Local storage (repo tests, polish): not started.
+- Step 4 Analytics dashboard: not started.
+
+Next action: implement Step 2 exactly as planned in `docs/state-and-lifecycle.md`.
+
+## How we work
+
+- The user is learning mobile engineering (background: product analytics). Teach, don't just generate.
+- Build order: 1 Data & architecture → 2 Timer & lifecycle → 3 Local storage → 4 Analytics.
+- Before writing code for a step: explain the reasoning in plain language with everyday examples, then wait for confirmation.
+- After writing code: explain each file briefly (what it does, why it lives there).
+- Smallest change that fully solves the task. No code "for later".
+- Every new decision gets a line in [docs/decisions.md](docs/decisions.md).
+- Never force-push.
+
+## Hard rules
+
+1. Dependency direction: View → ViewModel → Service → SQLite. Views never import `expo-sqlite`.
+2. `src/app/` holds routes only. No logic there.
+3. All SQL lives in `src/features/*/services/`. Analytics reads `v_sessions`, never the raw table.
+4. Time is stored as epoch ms (UTC). Elapsed time = `Date.now() - startedAt`. Never count timer ticks.
+5. The database is the source of truth. Zustand is only a cache for the UI.
+6. Migrations are append-only. Never edit a migration that has already run on a device.
+7. One fact, one place. Docs link to each other instead of copying.
+8. Create a folder only when a real file needs it.
+
+## Docs
+
+| File | Owns |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Layers, folders, what goes where |
+| [docs/data.md](docs/data.md) | Database meaning, invariants, migrations |
+| [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md) | Timer, Zustand, AppState, notifications (Step 2) |
+| [docs/decisions.md](docs/decisions.md) | What we chose, why, and when to revisit |
+
+Coming later: `conventions.md`, `metrics.md` (step 4).
+
+Expo-specific rules from the template (read before touching any Expo API): @AGENTS.md
+
+## Gotchas already hit
+
+- Expo SDK 58 template puts routes in `src/app/`, and `@/` maps to `./src/` (import `@/shared/...`, not `@/src/shared/...`).
+- Expo Go needs the same Expo account signed in on the phone and in the CLI (`npx expo login`).
+- Do not run `npm audit fix --force`: it can break SDK-matched versions.
+
+## Commands
+
+```bash
+npx expo start          # run; scan QR with Expo Go (same Wi-Fi, same Expo account)
+npx tsc --noEmit        # type check
+npx expo lint           # lint
+npx expo install <pkg>  # add packages (never npm install for Expo libs)
+```
