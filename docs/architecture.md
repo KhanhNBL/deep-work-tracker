@@ -53,7 +53,10 @@ deep-work-tracker/
 │   │       ├── viewModels/useAnalyticsViewModel.ts B4
 │   │       └── views/AnalyticsView.tsx         B4
 │   └── shared/
-│       └── db/migrations.ts                    B1
+│       └── db/
+│           ├── migrations.ts                   B1
+│           ├── migrations.test.ts              B3  migrations + v_sessions
+│           └── openTestDb.ts                   B3  test-only in-memory DB (D-017)
 ├── assets/
 ├── app.json
 ├── package.json

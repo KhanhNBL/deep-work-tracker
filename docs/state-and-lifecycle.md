@@ -28,7 +28,7 @@ Status: implemented. All hand tests below pass on a phone (Expo Go).
 
 | Action | Effect |
 |---|---|
-| Start(plannedSec) | Ask notification permission (first time). Insert `running` row. Put session in store. Schedule notification at planned end with identifier = session id. |
+| Start(plannedSec) | Ask notification permission (first time). Insert `running` row. Put session in store. Schedule notification at planned end with identifier = session id. A second tap while a start is in progress is ignored. |
 | Timer reaches 0 while app is open | Same as step 3 of `syncFromDb()`. |
 | Stop before end | Mark `abandoned` with `ended_at = now`. Cancel notification by session id. Clear store. |
 | Leave the app | Nothing. Session keeps running ([D-004](decisions.md)). |
