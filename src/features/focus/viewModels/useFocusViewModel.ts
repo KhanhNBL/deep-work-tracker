@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { useSQLiteContext } from 'expo-sqlite';
@@ -15,6 +15,7 @@ export function useFocusViewModel() {
   const setActiveSession = useFocusStore((s) => s.setActiveSession);
   const [justFinished, setJustFinished] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const starting = useRef(false);
 
   const syncFromDb = useCallback(
     () =>
@@ -53,21 +54,28 @@ export function useFocusViewModel() {
   const remainingMs = activeSession ? Math.max(0, plannedEndMs(activeSession) - now) : 0;
 
   async function start(plannedSec: number) {
-    await ensurePermission();
-    const session: RunningSession = {
-      id: randomUUID(),
-      startedAt: Date.now(),
-      plannedSec,
-      tzOffsetMin: -new Date().getTimezoneOffset(),
-      label: null,
-      status: 'running',
-      endedAt: null,
-    };
-    await insertRunning(db, session);
-    setJustFinished(false);
-    setNow(session.startedAt);
-    setActiveSession(session);
-    await scheduleEnd(session.id, plannedEndMs(session));
+    // A ref, not state: a second tap can arrive before React re-renders.
+    if (starting.current) return;
+    starting.current = true;
+    try {
+      await ensurePermission();
+      const session: RunningSession = {
+        id: randomUUID(),
+        startedAt: Date.now(),
+        plannedSec,
+        tzOffsetMin: -new Date().getTimezoneOffset(),
+        label: null,
+        status: 'running',
+        endedAt: null,
+      };
+      await insertRunning(db, session);
+      setJustFinished(false);
+      setNow(session.startedAt);
+      setActiveSession(session);
+      await scheduleEnd(session.id, plannedEndMs(session));
+    } finally {
+      starting.current = false;
+    }
   }
 
   async function stop() {
