@@ -1,5 +1,7 @@
 # Deep Work Tracker
 
+[![CI](https://github.com/KhanhNBL/deep-work-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/KhanhNBL/deep-work-tracker/actions/workflows/ci.yml)
+
 An offline-first mobile app that times deep work sessions and, over time, shows when you focus best.
 
 Built with React Native (Expo) as a learning and portfolio project, one layer at a time.
