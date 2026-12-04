@@ -7,10 +7,10 @@ React Native (Expo SDK 58, managed) + TypeScript strict. Portfolio project, buil
 
 - Step 1 Data & architecture: DONE. App runs in Expo Go, `migrations.ts` creates the DB on launch.
 - Step 2 Timer & lifecycle: DONE. All 4 hand-test scenarios pass on a phone (Expo Go). Design: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
-- Step 3 Local storage (repo tests, polish): CODED. 9 Jest tests pass against real SQLite ([D-017](docs/decisions.md)). Double-tap Start guard not hand-tested yet.
+- Step 3 Local storage (repo tests, polish): DONE. 9 Jest tests pass against real SQLite ([D-017](docs/decisions.md)), CI runs them on every push and PR ([D-018](docs/decisions.md)). Double-tap Start guard passes on a phone.
 - Step 4 Analytics dashboard: not started.
 
-Next action: hand-test tapping a duration twice fast (expect one session, no red screen), then plan Step 4. Explain the plan first and wait for confirmation.
+Next action: plan Step 4 (analytics dashboard). Explain the plan first and wait for confirmation.
 
 ## How we work
 
