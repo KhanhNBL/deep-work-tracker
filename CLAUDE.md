@@ -8,9 +8,9 @@ React Native (Expo SDK 58, managed) + TypeScript strict. Portfolio project, buil
 - Step 1 Data & architecture: DONE. App runs in Expo Go, `migrations.ts` creates the DB on launch.
 - Step 2 Timer & lifecycle: DONE. All 4 hand-test scenarios pass on a phone (Expo Go). Design: [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md).
 - Step 3 Local storage (repo tests, polish): DONE. 9 Jest tests pass against real SQLite ([D-017](docs/decisions.md)), CI runs them on every push and PR ([D-018](docs/decisions.md)). Double-tap Start guard passes on a phone.
-- Step 4 Analytics dashboard: not started.
+- Step 4 Analytics dashboard: METRICS DEFINED, not coded. Definitions and SQL: [docs/metrics.md](docs/metrics.md).
 
-Next action: plan Step 4 (analytics dashboard). Explain the plan first and wait for confirmation.
+Next action: plan the Step 4 code (queries, view model, dashboard) from [docs/metrics.md](docs/metrics.md). Explain the plan first and wait for confirmation.
 
 ## How we work
 
@@ -40,9 +40,10 @@ Next action: plan Step 4 (analytics dashboard). Explain the plan first and wait 
 | [docs/architecture.md](docs/architecture.md) | Layers, folders, what goes where |
 | [docs/data.md](docs/data.md) | Database meaning, invariants, migrations |
 | [docs/state-and-lifecycle.md](docs/state-and-lifecycle.md) | Timer, Zustand, AppState, notifications (Step 2) |
+| [docs/metrics.md](docs/metrics.md) | Analytics metric definitions, filters and SQL (Step 4) |
 | [docs/decisions.md](docs/decisions.md) | What we chose, why, and when to revisit |
 
-Coming later: `conventions.md`, `metrics.md` (step 4).
+Coming later: `conventions.md`.
 
 Expo-specific rules from the template (read before touching any Expo API): @AGENTS.md
 
